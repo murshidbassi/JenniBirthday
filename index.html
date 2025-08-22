@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Jenni ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at center, #1a1a2e, #0d0d0d);
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5em;
+      color: #ff4da6;
+      text-shadow: 0 0 20px #ff80bf, 0 0 40px #ff1a8c;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff66b2; }
+      to { text-shadow: 0 0 30px #ff1a8c, 0 0 60px #ff3399; }
+    }
+
+    #typed-text {
+      margin-top: 25px;
+      font-size: 1.3em;
+      max-width: 700px;
+      line-height: 1.6em;
+      color: #f1f1f1;
+      min-height: 120px;
+    }
+
+    .gift {
+      margin-top: 40px;
+      width: 130px; height: 130px;
+      background: linear-gradient(135deg, #ff1a8c, #ff66b2);
+      border-radius: 20px;
+      position: relative;
+      cursor: pointer;
+      animation: bounce 2s infinite;
+      box-shadow: 0 0 25px #ff4da6;
+    }
+    .gift::before, .gift::after {
+      content: "";
+      position: absolute;
+      background: white;
+    }
+    .gift::before {
+      width: 22px; height: 100%;
+      left: 50%; top: 0;
+      transform: translateX(-50%);
+    }
+    .gift::after {
+      height: 22px; width: 100%;
+      top: 50%; left: 0;
+      transform: translateY(-50%);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: #ff4da6;
+      opacity: 0.8;
+      animation: floatHearts 5s linear infinite;
+    }
+    @keyframes floatHearts {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-100vh) scale(1.8); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Happy Birthday Jenni ❤️</h1>
+  <p id="typed-text"></p>
+  <div class="gift" onclick="openGift()"></div>
+
+  <audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+  <canvas id="canvas"></canvas>
+
+  <script>
+    // 🎤 Typing Effect
+    const message = [
+      "My sweet Jenni, 💖",
+      "Even though we’re apart today,",
+      "my heart is holding you so close ❤️",
+      "You are my sunshine, my happiness, my forever 💕",
+      "On this special night, the stars shine for YOU ✨"
+    ];
+    let i = 0, line = 0;
+    function typing() {
+      if (line < message.length) {
+        if (i < message[line].length) {
+          document.getElementById("typed-text").innerHTML += message[line][i];
+          i++;
+          setTimeout(typing, 65);
+        } else {
+          document.getElementById("typed-text").innerHTML += "<br>";
+          line++; i = 0;
+          setTimeout(typing, 600);
+        }
+      }
+    }
+    typing();
+
+    // 🎆 Fireworks
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let fireworks = [];
+
+    class Firework {
+      constructor(x,y,color) {
+        this.particles = [];
+        for (let i = 0; i < 100; i++) {
+          this.particles.push({
+            x, y,
+            angle: Math.random()*2*Math.PI,
+            speed: Math.random()*6+2,
+            alpha: 1,
+            color
+          });
+        }
+      }
+      draw() {
+        this.particles.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2, 0, Math.PI*2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.alpha;
+          ctx.fill();
+        });
+      }
+      update() {
+        this.particles.forEach(p => {
+          p.x += Math.cos(p.angle)*p.speed;
+          p.y += Math.sin(p.angle)*p.speed;
+          p.alpha -= 0.02;
+        });
+      }
+    }
+
+    function animate() {
+      ctx.fillStyle = "rgba(0,0,0,0.2)";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      fireworks.forEach(f => { f.draw(); f.update(); });
+      fireworks = fireworks.filter(f => f.particles[0].alpha > 0);
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    setInterval(()=>{
+      const x = Math.random()*canvas.width;
+      const y = Math.random()*canvas.height/2;
+      const color = `hsl(${Math.random()*360},100%,60%)`;
+      fireworks.push(new Firework(x,y,color));
+    }, 2500);
+
+    // 💖 Floating Hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random()*window.innerWidth+"px";
+      heart.style.bottom = "0px";
+      heart.style.fontSize = (20+Math.random()*20)+"px";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),5000);
+    }
+    setInterval(createHeart, 900);
+
+    // 🎁 Gift Surprise
+    function openGift() {
+      document.getElementById("music").play();
+      for (let i=0; i<8; i++) {
+        const x = Math.random()*canvas.width;
+        const y = Math.random()*canvas.height/2;
+        const color = `hsl(${Math.random()*360},100%,60%)`;
+        fireworks.push(new Firework(x,y,color));
+      }
+      setTimeout(()=>{
+        alert("💖 Happy Birthday Jenni 💖\nYou are my world 🌎\nForever yours ❤️");
+      }, 1200);
+    }
+
+    window.addEventListener("resize", ()=>{
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
